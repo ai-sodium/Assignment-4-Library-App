@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}All Categories{% endblock %}
+{% block content %}
+<h1>All Categories</h1>
+<ul>
+  {% for category in categories %}
+    <li>
+      <strong>{{ category.name }}</strong>
+      <ul>
+        {% for book in category.books.all %}
+          <li>{{ book.title }} — {{ book.author.name }}</li>
+        {% empty %}
+          <li>No books in this category.</li>
+        {% endfor %}
+      </ul>
+    </li>
+  {% empty %}
+    <li>No categories yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

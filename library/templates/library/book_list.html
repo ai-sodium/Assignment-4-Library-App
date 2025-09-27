@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}All Books{% endblock %}
+{% block content %}
+<h1>All Books</h1>
+<ul>
+  {% for book in books %}
+    <li>
+      <strong>{{ book.title }}</strong><br>
+      Author: {{ book.author.name }}<br>
+      Categories:
+      {% for c in book.categories.all %}
+        <span>{{ c.name }}</span>{% if not forloop.last %}, {% endif %}
+      {% empty %}
+        <em>None</em>
+      {% endfor %}<br>
+      Published: {{ book.published_date|default:"—" }}
+    </li>
+  {% empty %}
+    <li>No books yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
